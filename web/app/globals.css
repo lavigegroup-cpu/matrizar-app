@@ -1,0 +1,174 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/**
+ * Matrizar Design System v1 — identidade única (papel quente + vermelho).
+ * Tema único e comprometido: sem dark mode. Fundo e cores sempre explícitos.
+ * Tokens espelham lib/design-tokens.ts e tailwind.config.ts.
+ */
+:root {
+  --font-fallback: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial,
+    sans-serif;
+  --font-display: "Plus Jakarta Sans", var(--font-fallback);
+  --font-text: "Inter", var(--font-fallback);
+
+  --c-bg: #f7f3ec;
+  --c-sand: #f0e9dd;
+  --c-card: #ffffff;
+  --c-line: #e4dbcb;
+  --c-ink: #1e1a17;
+  --c-body: #403a34;
+  --c-muted: #5c534a;
+  --c-red: #ce1a1a;
+  --c-red-dark: #a11313;
+  --c-red-tint: #fbe9e7;
+
+  --sh-card: 0 1px 3px rgba(30, 26, 23, 0.06), 0 8px 24px rgba(30, 26, 23, 0.05);
+  --sh-primary: 0 6px 18px rgba(206, 26, 26, 0.28);
+  --sh-feature: 0 14px 40px rgba(206, 26, 26, 0.16);
+  --sh-lift: 0 12px 30px rgba(30, 26, 23, 0.1);
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background: var(--c-bg);
+    color: var(--c-body);
+    font-family: var(--font-text);
+    font-size: 17px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    color: var(--c-ink);
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    text-wrap: balance;
+    font-weight: 700;
+  }
+  h1 {
+    font-weight: 800;
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea,
+  label[role="button"] {
+    touch-action: manipulation;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--c-red);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+
+  ::selection {
+    background: var(--c-red-tint);
+    color: var(--c-ink);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  /* Coluna de conteúdo do app. Mobile-first; alarga no desktop. */
+  .container-app {
+    @apply mx-auto w-full max-w-2xl px-5;
+  }
+  @media (min-width: 1024px) {
+    .container-app {
+      max-width: 72rem;
+      padding-left: 2rem;
+      padding-right: 2rem;
+    }
+  }
+
+  /* Eyebrow — rótulo curto sobre um título. */
+  .eyebrow {
+    @apply font-display text-xs font-bold uppercase tracking-[0.09em] text-red;
+  }
+
+  /* Forma orgânica de fundo (motivo "fio/loop" da marca), bem sutil. */
+  .brand-bloom {
+    position: absolute;
+    inset: auto -20% -40% auto;
+    width: 60%;
+    max-width: 520px;
+    aspect-ratio: 1;
+    background: radial-gradient(
+      closest-side,
+      rgba(206, 26, 26, 0.08),
+      transparent 70%
+    );
+    pointer-events: none;
+    z-index: 0;
+  }
+}
+
+/* A curva "linha → ponto" da marca desenhando-se (loader / processamento). */
+@keyframes stitch-draw {
+  from {
+    stroke-dashoffset: var(--dash, 120);
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes stitch-dot {
+  0%,
+  60% {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.animate-pop-in {
+  animation: pop-in 0.22s ease-out both;
+}
+.animate-rise-in {
+  animation: rise-in 0.28s ease-out both;
+}

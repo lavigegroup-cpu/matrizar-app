@@ -1,0 +1,17 @@
+# Motor de imagem — Fase 3 (fundacao visual, sem geracao de pontos)
+# Python 3.11+ (validado em 3.14). So bibliotecas com wheels amplos.
+numpy==2.5.2
+pillow==12.3.0
+scipy==1.18.1
+scikit-image==0.26.0
+shapely==2.1.2
+pyembroidery==1.5.1   # Fase 11 — writer DST (isolado atras de adapter/wrapper)
+fastapi==0.141.1
+uvicorn[standard]==0.52.4
+python-multipart==0.0.32
+pydantic==2.13.5
+
+# Opcional, NAO no fluxo principal (avaliar peso/memoria antes de ativar):
+#   rembg==2.0.*        # remocao de fundo por rede neural (U^2-Net)
+# pytest so para desenvolvimento:
+pytest==8.3.3
